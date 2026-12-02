@@ -1,1 +1,236 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kas Masjid - Admin Utama</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #104681;
+      color: white;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: .9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px;
+    }
+
+    .welcome {
+      margin-bottom: 20px;
+    }
+
+    .welcome h2 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .welcome p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .notice {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 8px #0000000a;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #104681;
+      font-size: 27px;
+    }
+
+    .section {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px #0000000a;
+    }
+
+    .section h3 {
+      margin-bottom: 12px;
+      color: #104681;
+    }
+
+    .section p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      background: #104681;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @media(max-width:700px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏛️ Sistem Informasi Kas Masjid</h1>
+  <p>Panel Admin Utama · Abdul Gofur</p>
+</header>
+
+<main class="container">
+
+  <div class="welcome">
+    <h2>Dashboard Admin Utama</h2>
+    <p>Pusat pengelolaan aplikasi kas untuk berbagai masjid.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Informasi pengembangan</strong><br>
+    Tampilan awal aplikasi sudah disiapkan.
+    Sistem login dan koneksi database akan diaktifkan
+    pada tahap pengembangan berikutnya.
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <p>Total Masjid Terdaftar</p>
+      <h3>—</h3>
+    </div>
+
+    <div class="card">
+      <p>Masjid Aktif</p>
+      <h3>—</h3>
+    </div>
+
+    <div class="card">
+      <p>Database Terhubung</p>
+      <h3>—</h3>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <h3>🏢 Pengelolaan Masjid</h3>
+    <p>
+      Admin Utama dapat menambahkan masjid baru,
+      menyiapkan database masing-masing, dan mengatur
+      akun pengelola setiap masjid.
+    </p>
+
+    <div class="actions">
+      <button disabled>+ Tambah Masjid</button>
+      <button disabled>Daftar Masjid</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>🗄️ Pengaturan Database</h3>
+    <p>
+      Setiap masjid akan menggunakan Google Sheets
+      dan Google Apps Script sendiri agar seluruh
+      data keuangan terpisah dan tidak tercampur.
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>👤 Pengelolaan Pengguna</h3>
+    <p>
+      Pengaturan akun Admin Masjid, Bendahara,
+      Petugas, dan Viewer akan tersedia di sini.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Sistem Informasi Kas Masjid</strong><br>
+  Dikembangkan oleh Abdul Gofur<br>
+  © 2026 Abdul Gofur. Hak Cipta Dilindungi.
+</footer>
+
+</body>
+</html>
+
