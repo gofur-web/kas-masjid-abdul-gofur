@@ -159,7 +159,55 @@
   <p>Panel Admin Utama · Abdul Gofur</p>
 </header>
 
-<main class="container">
+<!-- LOGIN ADMIN UTAMA -->
+<div id="panelLoginAdmin" style="
+  max-width:420px;
+  margin:45px auto;
+  background:white;
+  padding:28px;
+  border-radius:14px;
+  box-shadow:0 3px 15px #00000012;
+">
+  <div style="text-align:center;margin-bottom:22px;">
+    <div style="font-size:42px;">🔐</div>
+    <h2 style="color:#104681;margin:10px 0;">
+      Login Admin Utama
+    </h2>
+    <p style="font-size:13px;color:#64748b;">
+      Sistem Informasi Kas Multi-Masjid
+    </p>
+  </div>
+
+  <form id="formLoginAdmin">
+    <label>Username Admin</label>
+    <input
+      type="text"
+      id="usernameAdmin"
+      required
+      autocomplete="username"
+      style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #cbd5e1;border-radius:8px;"
+    >
+
+    <label>Password</label>
+    <input
+      type="password"
+      id="passwordAdmin"
+      required
+      autocomplete="current-password"
+      style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #cbd5e1;border-radius:8px;"
+    >
+
+    <button type="submit" style="width:100%;">
+      Login Admin Utama
+    </button>
+
+    <p id="statusLoginAdmin"
+       style="margin-top:15px;text-align:center;font-size:13px;">
+    </p>
+  </form>
+</div>
+
+<main class="container" id="dashboardAdmin" style="display:none;">
 
   <div class="welcome">
     <h2>Dashboard Admin Utama</h2>
@@ -230,6 +278,48 @@
   Dikembangkan oleh Abdul Gofur<br>
   © 2026 Abdul Gofur. Hak Cipta Dilindungi.
 </footer>
+
+<script>
+const URL_BACKEND_ADMIN = 'https://script.google.com/macros/s/AKfycbx4cYv-a-VrNxwO3xeyx0xHbAkwuPIMwsc4Zob964bNIN_bPyq_HjpaVSNxLdZ-16wc/exec';
+
+document.getElementById('formLoginAdmin')
+  .addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById('statusLoginAdmin');
+    const username = document.getElementById('usernameAdmin').value.trim();
+    const password = document.getElementById('passwordAdmin').value;
+
+    status.textContent = 'Memeriksa login...';
+
+    try {
+      const response = await fetch(URL_BACKEND_ADMIN, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'loginAdminUtama',
+          username: username,
+          password: password
+        })
+      });
+
+      const hasil = await response.json();
+
+      if (!hasil.success) {
+        throw new Error(hasil.message || 'Login gagal.');
+      }
+
+      sessionStorage.setItem('tokenAdminUtama', hasil.token);
+
+      document.getElementById('panelLoginAdmin').style.display = 'none';
+      document.getElementById('dashboardAdmin').style.display = 'block';
+
+      document.getElementById('passwordAdmin').value = '';
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+</script>
 
 </body>
 </html>
